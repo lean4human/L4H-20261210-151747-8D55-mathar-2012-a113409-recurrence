@@ -1,0 +1,87 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For $n\\in\\mathbb N$, define the central binomial transform $a(n)$ by\n$$\na(n)=\\sum_{k=0}^{\\lfloor n/2\\rfloor}\\binom{n-k}{k}\\binom{k}{\\lfloor k/2\\rfloor}.\n$$",
+      "id": "a113409-definition",
+      "lean_fragment": "def A113409.a (n : ℕ) : ℕ :=\n  ∑ k ∈ Finset.range (n / 2 + 1), Nat.choose (n - k) k * Nat.choose k (k / 2)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The sequence starts at $n=0$. The summation includes both limits. Its terms are computed in $\\mathbb N$ and cast to $\\mathbb Z$ for the recurrence. The range $n\\ge 4$ ensures all five indices exist.",
+      "id": "recurrence-domain",
+      "lean_fragment": "  ∀ n : ℕ, 4 ≤ n →\n    ((n : ℤ) + 2) * (A113409.a n : ℤ) - 2 * ((n : ℤ) + 1) * (A113409.a (n - 1) : ℤ) +\n      ((n : ℤ) - 4) * (A113409.a (n - 2) : ℤ) + 2 * (A113409.a (n - 3) : ℤ) +\n      4 * (2 - (n : ℤ)) * (A113409.a (n - 4) : ℤ) = 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Prove that for every natural number $n\\ge 4$,\n$$\n\\begin{aligned}\n(n+2)a(n)-2(n+1)a(n-1)+(n-4)a(n-2)\\\\\n{}+2a(n-3)+4(2-n)a(n-4)&=0.\n\\end{aligned}\n$$",
+      "id": "five-term-identity",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ n : ℕ, 4 ≤ n →\n    ((n : ℤ) + 2) * (A113409.a n : ℤ) - 2 * ((n : ℤ) + 1) * (A113409.a (n - 1) : ℤ) +\n      ((n : ℤ) - 4) * (A113409.a (n - 2) : ℤ) + 2 * (A113409.a (n - 3) : ℤ) +\n      4 * (2 - (n : ℤ)) * (A113409.a (n - 4) : ℤ) = 0",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-b6081514cd4b0733dbb0066afccc31b061de7caa",
+  "reading": {
+    "en": {
+      "contribution": "The Lean target defines the sequence by the source binomial sum and captures the signed five-term recurrence at every natural index at least four.",
+      "credit": "Paul Barry entered A113409 in 2005. R. J. Mathar proposed the recurrence on 7 November 2012. Trureturing later proved the recurrence in Lean at the pinned declaration.",
+      "motivation": "The exact recurrence determines the entire central binomial transform in OEIS A113409 from its four initial terms.",
+      "statement": "For $n\\in\\mathbb N$, define the central binomial transform $a(n)$ by\n$$\na(n)=\\sum_{k=0}^{\\lfloor n/2\\rfloor}\\binom{n-k}{k}\\binom{k}{\\lfloor k/2\\rfloor}.\n$$\nProve that for every natural number $n\\ge 4$,\n$$\n\\begin{aligned}\n(n+2)a(n)-2(n+1)a(n-1)+(n-4)a(n-2)\\\\\n{}+2a(n-3)+4(2-n)a(n-4)&=0.\n\\end{aligned}\n$$",
+      "title": "Mathar’s five-term recurrence conjecture for OEIS A113409"
+    },
+    "zh": {
+      "contribution": "Lean 用题源的二项式求和式定义数列，表达了对所有至少为四的自然数下标成立的带符号五项递推。",
+      "credit": "Paul Barry 于 2005 年登记 A113409，R. J. Mathar 于 2012 年 11 月 7 日提出递推猜想，Trureturing 后来在固定声明中给出完整的 Lean 证明。",
+      "motivation": "这条精确递推式可由前四项确定 OEIS A113409 的整个中心二项式系数变换数列。",
+      "statement": "对 $n\\in\\mathbb N$，用下式定义中心二项式系数的变换数列 $a(n)$。\n$$\na(n)=\\sum_{k=0}^{\\lfloor n/2\\rfloor}\\binom{n-k}{k}\\binom{k}{\\lfloor k/2\\rfloor}.\n$$\n证明对每个满足 $n\\ge 4$ 的自然数 $n$，均有下式。\n$$\n\\begin{aligned}\n(n+2)a(n)-2(n+1)a(n-1)+(n-4)a(n-2)\\\\\n{}+2a(n-3)+4(2-n)a(n-4)&=0.\n\\end{aligned}\n$$",
+      "title": "OEIS A113409 的 Mathar 五项递推猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-151747-8D55-mathar-2012-a113409-recurrence",
+  "review_scope": {
+    "boundary_cases": "At n=0 the defining sum contains its k=0 term. At the first recurrence index n=4 every index is defined, the oldest term is a(0), and the coefficient of a(2) is zero.",
+    "correspondence": {
+      "conclusion": "The asserted relation is the complete five-term signed integer equality to zero in FORMULA entry 4.",
+      "correspondence": "The frozen Lean target uses the source sequence, casts each of its five terms into the integers and retains every signed coefficient of the source formula.",
+      "definitions": "A113409.a is the natural-valued sum from zero to floor(n/2) of the two source binomial factors. Finset.range (n/2+1) realizes the inclusive endpoint.",
+      "hypotheses": "The sequence starts at zero and the statement is for every natural n at least four, the first index with all five source indices defined.",
+      "reviewer": "site-review-YbmUzpO0cs0rlyexhdOKanZdBTXxWM9ulvXuOe83fuA",
+      "scope": "The audited proposition is Mathar’s recurrence as stated for the original nonnegative sequence indices. Other OEIS formulas and the archive’s separate formal-series identity fall outside it.",
+      "source_statement": "OEIS A113409 FORMULA entry 4 is the recurrence conjecture signed by R. J. Mathar on 7 November 2012. Entry 2 supplies the defining sum."
+    },
+    "dependencies": "The target uses Mathlib’s natural binomial coefficient and finite-sum notation. Its statement has no dependencies on the associated asymptotic or generating-function claims.",
+    "domains": "Sequence indices, both binomial factors and their finite sum use natural numbers. The recurrence, including its signed coefficients, is evaluated in the integers.",
+    "nonvacuity": "The fixed sequence is defined for all natural numbers. The lower bound permits n=4 and every later natural number, so the recurrence covers infinitely many values.",
+    "preparer": "site-publication-b6081514cd4b0733dbb0066afccc31b061de7caa",
+    "reviewer": "site-review-YbmUzpO0cs0rlyexhdOKanZdBTXxWM9ulvXuOe83fuA",
+    "source_sha256": "0e76969004ad7acac74698d35a364af11e8dc791bf3f7c2718e5d78d2bbbfad7",
+    "target_digest": "beee0b67fba69d25d27610dc140e4400a85a4c5a3c846c16da0d98669c5abdfa"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "R. J. Mathar"
+    ],
+    "locator": "OEIS A113409, FORMULA, the fourth entry beginning “Conjecture” and signed R. J. Mathar on November 7, 2012. The second entry gives the defining sum and OFFSET starts at zero.",
+    "path": "README.md",
+    "prior_credit": "Paul Barry entered A113409 in 2005. R. J. Mathar proposed the recurrence in 2012. Trureturing later proved it in Lean for the literal defining sum at all natural indices at least four.",
+    "revision": "b6081514cd4b0733dbb0066afccc31b061de7caa",
+    "sha256": "0e76969004ad7acac74698d35a364af11e8dc791bf3f7c2718e5d78d2bbbfad7"
+  },
+  "source_digest": "0e76969004ad7acac74698d35a364af11e8dc791bf3f7c2718e5d78d2bbbfad7",
+  "sources": {
+    "README.md": {
+      "sha256": "0e76969004ad7acac74698d35a364af11e8dc791bf3f7c2718e5d78d2bbbfad7"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped BigOperators\n\n/-- The defining binomial sum for OEIS A113409. -/\ndef A113409.a (n : ℕ) : ℕ :=\n  ∑ k ∈ Finset.range (n / 2 + 1), Nat.choose (n - k) k * Nat.choose k (k / 2)\n\n/-- Mathar's five-term recurrence for OEIS A113409. -/\ndef wishpool_target_prop : Prop :=\n  ∀ n : ℕ, 4 ≤ n →\n    ((n : ℤ) + 2) * (A113409.a n : ℤ) - 2 * ((n : ℤ) + 1) * (A113409.a (n - 1) : ℤ) +\n      ((n : ℤ) - 4) * (A113409.a (n - 2) : ℤ) + 2 * (A113409.a (n - 3) : ℤ) +\n      4 * (2 - (n : ℤ)) * (A113409.a (n - 4) : ℤ) = 0\n",
+    "state": "preparing",
+    "target_digest": "beee0b67fba69d25d27610dc140e4400a85a4c5a3c846c16da0d98669c5abdfa"
+  },
+  "target_id": "proposition"
+}
