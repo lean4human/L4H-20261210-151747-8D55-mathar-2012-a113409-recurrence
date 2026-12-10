@@ -24,6 +24,30 @@
           "value": "由前四项 $1,1,2,3$ 和这条递推式即可计算该二项式变换数列的所有项。"
         }
       },
+      "review": {
+        "boundary_cases": "At n=0 the defining sum contains its k=0 term. At the first recurrence index n=4 every index is defined, the oldest term is a(0), and the coefficient of a(2) is zero.",
+        "correspondence": {
+          "conclusion": "The asserted relation is the complete five-term signed integer equality to zero in FORMULA entry 4.",
+          "correspondence": "The frozen Lean target uses the source sequence, casts each of its five terms into the integers and retains every signed coefficient of the source formula.",
+          "definitions": "A113409.a is the natural-valued sum from zero to floor(n/2) of the two source binomial factors. Finset.range (n/2+1) realizes the inclusive endpoint.",
+          "hypotheses": "The sequence starts at zero and the statement is for every natural n at least four, the first index with all five source indices defined.",
+          "reviewer": "site-review-YbmUzpO0cs0rlyexhdOKanZdBTXxWM9ulvXuOe83fuA",
+          "scope": "The audited proposition is Mathar’s recurrence as stated for the original nonnegative sequence indices. Other OEIS formulas and the archive’s separate formal-series identity fall outside it.",
+          "source_statement": "OEIS A113409 FORMULA entry 4 is the recurrence conjecture signed by R. J. Mathar on 7 November 2012. Entry 2 supplies the defining sum."
+        },
+        "dependencies": "The target uses Mathlib’s natural binomial coefficient and finite-sum notation. Its statement has no dependencies on the associated asymptotic or generating-function claims.",
+        "domains": "Sequence indices, both binomial factors and their finite sum use natural numbers. The recurrence, including its signed coefficients, is evaluated in the integers.",
+        "evidence": {
+          "audit_sha256": "652a9f5911ebee0d4bdd84a3f7c375cbdacbf8267c5423a87bbe8b295fcbf2ff",
+          "owner_pull_request": 1,
+          "proposal_sha256": "dc6f316158ab8e503308ebeef594afffa90a5753a626e6559bc94245e2af7925"
+        },
+        "nonvacuity": "The fixed sequence is defined for all natural numbers. The lower bound permits n=4 and every later natural number, so the recurrence covers infinitely many values.",
+        "preparer": "site-publication-b6081514cd4b0733dbb0066afccc31b061de7caa",
+        "reviewer": "site-review-YbmUzpO0cs0rlyexhdOKanZdBTXxWM9ulvXuOe83fuA",
+        "source_sha256": "0e76969004ad7acac74698d35a364af11e8dc791bf3f7c2718e5d78d2bbbfad7",
+        "target_digest": "beee0b67fba69d25d27610dc140e4400a85a4c5a3c846c16da0d98669c5abdfa"
+      },
       "source": {
         "authors": [
           "R. J. Mathar"
@@ -34,7 +58,7 @@
         "revision": "b6081514cd4b0733dbb0066afccc31b061de7caa",
         "sha256": "0e76969004ad7acac74698d35a364af11e8dc791bf3f7c2718e5d78d2bbbfad7"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "beee0b67fba69d25d27610dc140e4400a85a4c5a3c846c16da0d98669c5abdfa"
     }
   }

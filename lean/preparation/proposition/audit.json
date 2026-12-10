@@ -1,0 +1,49 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "At n=0 the range has one term k=0 with two binomial coefficients equal to one. At even n the term at k=n/2 is included, and at odd n the bound rounds down.",
+      "clause": "a113409-definition",
+      "conclusion": "A113409.a is a fixed natural-valued function with precisely the source sum as its value. The target quantifies over indices of this sequence.",
+      "definitions": "The OEIS summand uses binomial(n-k,k) times binomial(k,floor(k/2)). Both Nat.choose calls and both natural arguments in the Lean definition reproduce these factors exactly.",
+      "dependencies": "The declaration uses Mathlib finitary big-operator notation, Finset.range, natural division by two, and Nat.choose. The OEIS FORMULA line 2 and OFFSET determine the intended data.",
+      "hypotheses": "There is no extra hypothesis on the sequence, and k in the range implies k ≤ floor(n/2) ≤ n. Thus the natural subtraction n-k is ordinary subtraction on every summand.",
+      "nonvacuity": "The finite range always contains k=0, whose summand is one. In particular the specified sequence exists as a concrete Lean definition and a(0)=1.",
+      "quantifiers": "The sequence is defined for each natural n including zero. The bound variable k enumerates the finite interval from zero through floor(n/2).",
+      "scope_and_credit": "Paul Barry is credited for entering OEIS A113409 in 2005. The defining sum is transcribed from the second FORMULA entry, and the recurrence conjecture is attributed separately to Mathar.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The first admissible n is four and its final sequence index is zero. For smaller n a negative source index would be needed, and Lean natural subtraction is not used to impose such an extension.",
+      "clause": "recurrence-domain",
+      "conclusion": "Every expression a(n-j) in the identity for j from zero through four refers to a valid nonnegative sequence index, and the asserted equality is in the integers.",
+      "definitions": "The sequence terms are computed over ℕ and their values are cast into ℤ. Sequence arguments n-j are natural numbers, while the scalar expressions involving n use its integer cast.",
+      "dependencies": "This range follows from the OEIS OFFSET and the five indices in FORMULA line 4. The pinned archive records the same domain in its account of preregistration issue #13334.",
+      "hypotheses": "The frozen lower bound 4 ≤ n is the only premise. The zero OFFSET together with the term a(n-4) in the conjecture gives the first index where every term has a defined source value.",
+      "nonvacuity": "The premise is witnessed by n=4 and holds for each n=m+4 with natural m. This is therefore an infinite domain with a concrete first instance.",
+      "quantifiers": "Lean binds every natural n universally, and the implication 4 ≤ n → restricts the identity to every natural index from four onward.",
+      "scope_and_credit": "Mathar supplied the recurrence in 2012. The cutoff is the range inferred from the zero OFFSET and n-4, and the archive records it explicitly for issue #13334.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n=4 the n-4 coefficient vanishes and the term indexed by n-4 is defined at zero. The last coefficient is -8 at this endpoint, as required by the source expression.",
+      "clause": "five-term-identity",
+      "conclusion": "The five coefficients in order are n+2, -2(n+1), n-4, +2 and +4(2-n). The entire signed sum equals zero, in the positive proof direction of Mathar’s conjecture.",
+      "definitions": "Each term is an integer cast of the same natural-valued A113409.a. Its offset is respectively n, n-1, n-2, n-3 or n-4, with n cast before arithmetic in the signed coefficients.",
+      "dependencies": "The target directly uses the literal defining sum and integer arithmetic. No asymptotic, generating-function equation or alternative formula is assumed or needed to state the identity.",
+      "hypotheses": "The sole premise is 4 ≤ n. In particular, the zero coefficient at n=4 is allowed, and no positivity assumption is imposed on all the coefficients.",
+      "nonvacuity": "The endpoint has actual sequence values a(0) through a(4) equal to 1,1,2,3,6. The associated residual is 36-30+0+2-8=0, and the quantified obligation still covers every later index.",
+      "quantifiers": "The requested equality holds pointwise for every natural n satisfying n≥4. There is no free sequence parameter, additional quantifier, or upper cutoff.",
+      "scope_and_credit": "OEIS FORMULA line 4 credits R. J. Mathar on 7 November 2012. The later Trureturing declaration result proves the entire identity and is separately saved as a prior-solution citation.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "dc6f316158ab8e503308ebeef594afffa90a5753a626e6559bc94245e2af7925",
+  "repository": "lean4human/L4H-20261210-151747-8D55-mathar-2012-a113409-recurrence",
+  "reviewer_operation": "site-review-YbmUzpO0cs0rlyexhdOKanZdBTXxWM9ulvXuOe83fuA",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The defining sum, zero offset and source conjecture are located in OEIS A113409 at snapshot lines 243, 184 and 247. The frozen README fixes the natural indices, the inclusive bounds and the integer codomain of the relation. Its full signed equality, including the a(n-4) term that determines the first index, occurs in the frozen target. The separate asymptotic and formal-series claims are outside Mathar’s recurrence.",
+  "source_digest": "0e76969004ad7acac74698d35a364af11e8dc791bf3f7c2718e5d78d2bbbfad7",
+  "target_id": "proposition"
+}
