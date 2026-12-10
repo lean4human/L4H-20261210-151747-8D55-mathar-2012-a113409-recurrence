@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-151747-8D55-mathar-2012-a113409-recurrence",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For $n\\in\\mathbb N$, define the central binomial transform $a(n)$ by\n$$\na(n)=\\sum_{k=0}^{\\lfloor n/2\\rfloor}\\binom{n-k}{k}\\binom{k}{\\lfloor k/2\\rfloor}.\n$$\nProve that for every natural number $n\\ge 4$,\n$$\n\\begin{aligned}\n(n+2)a(n)-2(n+1)a(n-1)+(n-4)a(n-2)\\\\\n{}+2a(n-3)+4(2-n)a(n-4)&=0.\n\\end{aligned}\n$$",
+          "title": "Mathar’s five-term recurrence conjecture for OEIS A113409",
+          "value": "The recurrence computes every term of this binomial transform from the four initial terms $1,1,2,3$."
+        },
+        "zh": {
+          "statement": "对 $n\\in\\mathbb N$，用下式定义中心二项式系数的变换数列 $a(n)$。\n$$\na(n)=\\sum_{k=0}^{\\lfloor n/2\\rfloor}\\binom{n-k}{k}\\binom{k}{\\lfloor k/2\\rfloor}.\n$$\n证明对每个满足 $n\\ge 4$ 的自然数 $n$，均有下式。\n$$\n\\begin{aligned}\n(n+2)a(n)-2(n+1)a(n-1)+(n-4)a(n-2)\\\\\n{}+2a(n-3)+4(2-n)a(n-4)&=0.\n\\end{aligned}\n$$",
+          "title": "OEIS A113409 的 Mathar 五项递推猜想",
+          "value": "由前四项 $1,1,2,3$ 和这条递推式即可计算该二项式变换数列的所有项。"
+        }
+      },
+      "source": {
+        "authors": [
+          "R. J. Mathar"
+        ],
+        "locator": "OEIS A113409, FORMULA, the fourth entry beginning “Conjecture” and signed R. J. Mathar on November 7, 2012. The second entry gives the defining sum and OFFSET starts at zero.",
+        "path": "README.md",
+        "prior_credit": "Paul Barry entered A113409 in 2005. R. J. Mathar proposed the recurrence in 2012. Trureturing later proved it in Lean for the literal defining sum at all natural indices at least four.",
+        "revision": "b6081514cd4b0733dbb0066afccc31b061de7caa",
+        "sha256": "0e76969004ad7acac74698d35a364af11e8dc791bf3f7c2718e5d78d2bbbfad7"
+      },
+      "state": "preparing",
+      "target_digest": "beee0b67fba69d25d27610dc140e4400a85a4c5a3c846c16da0d98669c5abdfa"
+    }
+  }
 }
